@@ -1,0 +1,122 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Custom Properties ─────────────────────────────────────────── */
+:root {
+  --gradient-warm: linear-gradient(135deg, #fef7ee 0%, #fdecd5 50%, #fbd4aa 100%);
+  --gradient-brand: linear-gradient(135deg, #f16a18 0%, #e2520e 100%);
+  --shadow-soft: 0 4px 24px rgba(0, 0, 0, 0.06);
+  --shadow-lifted: 0 12px 40px rgba(0, 0, 0, 0.12);
+}
+
+.dark {
+  --gradient-warm: linear-gradient(135deg, #1a1a1a 0%, #222222 50%, #2a2a2a 100%);
+  --shadow-soft: 0 4px 24px rgba(0, 0, 0, 0.3);
+  --shadow-lifted: 0 12px 40px rgba(0, 0, 0, 0.5);
+}
+
+/* ── Base Styles ───────────────────────────────────────────────── */
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #d1d1d1;
+  border-radius: 3px;
+}
+.dark ::-webkit-scrollbar-thumb {
+  background: #4f4f4f;
+}
+
+/* ── Utility Classes ───────────────────────────────────────────── */
+@layer utilities {
+  .font-display {
+    font-family: var(--font-display), serif;
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .bg-gradient-warm {
+    background: var(--gradient-warm);
+  }
+
+  .shadow-soft {
+    box-shadow: var(--shadow-soft);
+  }
+
+  .shadow-lifted {
+    box-shadow: var(--shadow-lifted);
+  }
+
+  /* Skeleton shimmer effect */
+  .skeleton {
+    background: linear-gradient(
+      90deg,
+      #f0f0f0 25%,
+      #e0e0e0 50%,
+      #f0f0f0 75%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 1.5s infinite linear;
+  }
+
+  .dark .skeleton {
+    background: linear-gradient(
+      90deg,
+      #2a2a2a 25%,
+      #333333 50%,
+      #2a2a2a 75%
+    );
+    background-size: 200% 100%;
+  }
+
+  /* Focus ring */
+  .focus-ring {
+    @apply focus:outline-none focus:ring-2 focus:ring-brand-500 focus:ring-offset-2 dark:focus:ring-offset-obsidian-950;
+  }
+}
+
+/* ── Component Layer ───────────────────────────────────────────── */
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3 bg-obsidian-950 dark:bg-white text-white dark:text-obsidian-950 font-body font-semibold text-sm tracking-wide rounded-none transition-all duration-200 hover:bg-brand-600 dark:hover:bg-brand-100 focus-ring disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3 border border-obsidian-900 dark:border-obsidian-200 text-obsidian-900 dark:text-obsidian-50 font-body font-semibold text-sm tracking-wide rounded-none transition-all duration-200 hover:bg-obsidian-900 hover:text-white dark:hover:bg-white dark:hover:text-obsidian-950 focus-ring;
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 px-4 py-2 text-obsidian-600 dark:text-obsidian-400 font-body text-sm transition-colors duration-200 hover:text-obsidian-900 dark:hover:text-white focus-ring;
+  }
+
+  .input-field {
+    @apply w-full px-4 py-3 border border-obsidian-200 dark:border-obsidian-700 bg-white dark:bg-obsidian-900 text-obsidian-900 dark:text-obsidian-50 placeholder-obsidian-400 font-body text-sm rounded-none transition-colors duration-200 focus:outline-none focus:border-obsidian-900 dark:focus:border-obsidian-200;
+  }
+
+  .card {
+    @apply bg-white dark:bg-obsidian-900 shadow-soft transition-all duration-300;
+  }
+
+  .section-title {
+    @apply font-display text-3xl md:text-4xl font-bold tracking-tight text-obsidian-950 dark:text-white;
+  }
+
+  .section-subtitle {
+    @apply font-body text-obsidian-500 dark:text-obsidian-400 text-base leading-relaxed;
+  }
+}
